@@ -1,0 +1,41 @@
+{
+  "name": "client-manager-all-in-one",
+  "version": "0.20.0",
+  "description": "FlipTV Client Manager - dashboard, clients, WhatsApp, notifications, renewals, payments, backups and converter",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.clientmanager.allinone",
+    "productName": "FlipTV Client Manager",
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "*.js",
+      "!build-windows*.bat",
+      "!README*.md",
+      "fliptv-logo.jpeg"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
